@@ -848,11 +848,6 @@ See [curl issue 4477](https://github.com/curl/curl/issues/4477)
 The rate-limiting logic is done in the PERFORMING state in multi.c but MQTT is
 not (yet) implemented to use that.
 
-## Handle network blocks
-
-Running test suite with `CURL_DBG_SOCK_WBLOCK=90 ./runtests.pl -a mqtt` makes
-several MQTT test cases fail where they should not.
-
 ## large payloads
 
 libcurl unnecessarily allocates heap memory to hold the entire payload to get
@@ -861,9 +856,3 @@ sent, when the data is already perfectly accessible where it is when
 Additionally, libcurl does not support using the read callback for sending
 MQTT which is yet another way to avoid having to hold large payload in memory.
 
-# Gopher
-
-## Handle network blocks
-
-Running test suite with `CURL_DBG_SOCK_WBLOCK=90 ./runtests.pl -a 1200 to
-1300` makes several Gopher test cases fail where they should not.
